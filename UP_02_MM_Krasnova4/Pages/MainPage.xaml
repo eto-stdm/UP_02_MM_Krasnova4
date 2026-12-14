@@ -5,10 +5,57 @@
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
       xmlns:local="clr-namespace:UP_02_MM_Krasnova4.Pages"
       mc:Ignorable="d" 
-      d:DesignHeight="450" d:DesignWidth="800"
+      d:DesignHeight="800" d:DesignWidth="800"
       Title="MainPage">
 
-    <Grid>
-        
-    </Grid>
+    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+
+        <TextBlock Text="Решение транспортных задач" FontSize="20" Margin="30" HorizontalAlignment="Center"/>
+
+        <!--Выбор модели-->
+        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Left" Orientation="Horizontal">
+            <TextBlock Text="Метод решения:" Margin="10"/>
+            <ComboBox x:Name="MetodCB" Width="160" Margin="0,10,10,10" SelectionChanged="MetodCB_SelectionChanged"/>
+        </StackPanel>
+
+        <!--Доп текст-->
+        <StackPanel x:Name="nSP" VerticalAlignment="Center" HorizontalAlignment="Left" Orientation="Horizontal">
+            <TextBlock Text="Введите целые неотрицательные числа." Margin="10"/>
+        </StackPanel>
+
+        <!-- Сама таблица -->
+        <DataGrid x:Name="MyDataGrid" Grid.Row="1"
+                  AutoGenerateColumns="True"
+                  CanUserAddRows="False"
+                  CanUserDeleteRows="False"
+                  HeadersVisibility="All"
+                  GridLinesVisibility="All"
+                  FontSize="14"/>
+
+        <!-- Кнопки управления строками и столбцами -->
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
+            <Button Content="+ Добавить строку" Click="AddRow_Click" Padding="10,5" Margin="0,0,8,0"/>
+            <Button Content="- Удалить строку" Click="RemoveRow_Click" Padding="10,5" Margin="0,0,20,0"/>
+
+            <Button Content="+ Добавить столбец" Click="AddColumn_Click" Padding="10,5" Margin="0,0,8,0"/>
+            <Button Content="- Удалить столбец" Click="RemoveColumn_Click" Padding="10,5"/>
+        </StackPanel>
+
+
+
+        <!--Решение-->
+        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Right" Orientation="Horizontal">
+            <Button x:Name="CleanBtn" Content="Очистить" Height="20" Width="100" Margin="10" Click="CleanBtn_Click"/>
+            <Button x:Name="ResultBtn" Content="Решить" Height="20" Width="100" Margin="10" Click="ResultBtn_Click"/>
+        </StackPanel>
+
+
+        <!--Блок с решением-->
+        <StackPanel x:Name="ResultSP" VerticalAlignment="Center" HorizontalAlignment="Center" Orientation="Vertical" Visibility="Collapsed">
+            <TextBlock x:Name="ResultTB" Text="" Height="auto" Width="450" Margin="10"/>
+            <StackPanel HorizontalAlignment="Right">
+                <Button x:Name="ExcelBtn" Content="Выгрузка в Excel" Height="20" Width="100" Margin="10" Click="ExcelBtn_Click"/>
+            </StackPanel>
+        </StackPanel>
+    </StackPanel>
 </Page>
